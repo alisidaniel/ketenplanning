@@ -1,0 +1,97 @@
+type DepotCapacity {
+  depotId: String!
+  depotName: String!
+  region: String!
+  date: String!
+  capacity: Int!
+  utilizationRate: Float!
+  latitude: Float!
+  longitude: Float!
+  operatingHours: String!
+  status: String!
+  timestamp: Float!
+}
+
+type RollContainer {
+  containerId: String!
+  timestamp: Float!
+  location: Location!
+  status: String!
+  destinationDepot: String
+  scanType: String
+  parcelsCount: Int
+  eventType: String!
+}
+
+type Location {
+  latitude: Float!
+  longitude: Float!
+}
+
+type StockLevel {
+  depotId: String!
+  timestamp: Float!
+  totalContainers: Int!
+  totalParcels: Int!
+  averageUtilization: Float!
+}
+
+type Forecast {
+  depotId: String!
+  depotName: String!
+  region: String!
+  week: String!
+  expectedVolume: Int!
+  confidence: Float!
+  trend: String!
+  generatedAt: String!
+  modelVersion: String!
+}
+
+type Query {
+  # Depot Capacity Queries
+  getDepotCapacity(depotId: String!, date: String!): DepotCapacity
+  listDepotCapabilitiesByDate(date: String!): [DepotCapacity!]!
+  listDepotCapabilitiesByDepot(depotId: String!, startDate: String, endDate: String): [DepotCapacity!]!
+  
+  # Roll Container Queries
+  getRollContainer(containerId: String!, timestamp: Float!): RollContainer
+  getRollContainerLatest(containerId: String!): RollContainer
+  listRollContainersByDepot(destinationDepot: String!, startTime: Float, endTime: Float): [RollContainer!]!
+  
+  # Stock Level Queries
+  getCurrentStockLevels(depotId: String): [StockLevel!]!
+  getStockLevelHistory(depotId: String!, startTime: Float!, endTime: Float!): [StockLevel!]!
+  
+  # Forecast Queries
+  getLatestForecast(depotId: String): Forecast
+  getForecastsByWeek(week: String!): [Forecast!]!
+  getForecastHistory(depotId: String!, startWeek: String!, endWeek: String!): [Forecast!]!
+}
+
+type Mutation {
+  # Manual data updates
+  updateDepotCapacity(
+    depotId: String!
+    date: String!
+    capacity: Int!
+    utilizationRate: Float!
+  ): DepotCapacity!
+  
+  submitForecast(
+    depotId: String!
+    week: String!
+    expectedVolume: Int!
+    confidence: Float!
+    trend: String!
+    modelVersion: String!
+  ): Forecast!
+}
+
+type Subscription {
+  onRollContainerUpdate(containerId: String!): RollContainer
+    @aws_subscribe(mutations: ["updateRollContainer"])
+  
+  onStockLevelChange(depotId: String!): StockLevel
+    @aws_subscribe(mutations: ["updateStockLevel"])
+}

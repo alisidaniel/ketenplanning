@@ -1,0 +1,26 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: keten-localstack
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      - DEBUG=0
+      - DEFAULT_REGION=eu-west-1
+      - SERVICES=lambda,s3,dynamodb,kinesis,cloudwatch,events,apigateway,appsync,iam,sts,ssm,cloudformation
+      - LAMBDA_EXECUTOR=local
+      - LAMBDA_REMOTE_DOCKER=false
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - DATA_DIR=/tmp/localstack
+      - PERSISTENCE=0  
+      - HOST_TMP_FOLDER=/tmp/localstack
+      - LS_LOG=info
+      - LOCALSTACK_HOST=localhost
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s

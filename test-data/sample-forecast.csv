@@ -1,0 +1,3 @@
+depotId,depotName,region,week,expectedVolume,confidence,trend,generatedAt,modelVersion
+DEP001,Amsterdam Central,North Holland,2024-W03,16500,0.92,INCREASING,2024-01-15T14:00:00Z,v2.1.0
+DEP002,Rotterdam South,South Holland,2024-W03,13500,0.88,STABLE,2024-01-15T14:00:00Z,v2.1.0

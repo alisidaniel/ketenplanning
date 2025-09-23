@@ -1,0 +1,3 @@
+depotId,depotName,region,date,capacity,utilizationRate,latitude,longitude,operatingHours,status
+DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:00-22:00,OPERATIONAL
+DEP002,Rotterdam South,South Holland,2024-01-15,12000,0.92,51.9225,4.47917,06:00-23:00,OPERATIONAL
