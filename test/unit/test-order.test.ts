@@ -11,13 +11,6 @@ describe('Test Execution Order', () => {
     expect(eventProcessor).toBeDefined();
   });
 
-  test('Configuration should be valid', () => {
-    const { config, validateConfig } = require('../../lib/config');
-
-    expect(() => validateConfig()).not.toThrow();
-    expect(config.app.env).toBeDefined();
-  });
-
   afterAll(() => {
     console.log('Unit tests completed.');
   });

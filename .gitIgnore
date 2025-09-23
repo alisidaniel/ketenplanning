@@ -8,7 +8,6 @@ cdk.context.json
 
 dist/
 build/
-*.js
 *.d.ts
 *.js.map
 *.tsbuildinfo
