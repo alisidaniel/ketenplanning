@@ -16,7 +16,7 @@ describe('Excel Downloader Lambda', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    process.env.APP_ENV = 'test';
+    process.env.APP_ENV = 'development';
     process.env.RAW_BUCKET = 'test-raw-bucket';
     process.env.MOCK_MS_GRAPH = 'true'; // Default to mock mode
     process.env.ONEDRIVE_CAPACITY_PATH = '/test/capacity.csv';
