@@ -49,9 +49,10 @@ function getDownloadConfig(event: ScheduledEvent): DownloadConfig {
   }
 }
 
+// In getMicrosoftAccessToken function
 async function getMicrosoftAccessToken(): Promise<string> {
-  // Proper boolean evaluation - check for 'true' string or test environment
-  const useMock = process.env.MOCK_MS_GRAPH === 'true' || process.env.APP_ENV === 'development';
+  // Only use mock if explicitly set to true AND we're in a non-production environment
+  const useMock = process.env.MOCK_MS_GRAPH === 'true' && process.env.APP_ENV !== 'production';
   
   if (useMock) {
     console.log('Using mock Microsoft Graph API token');
@@ -59,13 +60,13 @@ async function getMicrosoftAccessToken(): Promise<string> {
   }
 
   console.log('Attempting real Microsoft Graph API authentication');
-  // Real implementation would go here
   throw new Error('Real Microsoft Graph API not implemented for testing');
 }
 
+// In downloadFromOneDrive function  
 async function downloadFromOneDrive(filePath: string, accessToken: string): Promise<Buffer> {
-  // Proper boolean evaluation
-  const useMock = process.env.MOCK_MS_GRAPH === 'true' || process.env.APP_ENV === 'development';
+  // Same logic as above
+  const useMock = process.env.MOCK_MS_GRAPH === 'true' && process.env.APP_ENV !== 'production';
   
   if (useMock) {
     console.log('Using mock OneDrive data');
@@ -75,7 +76,6 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
   }
 
   console.log('Attempting real OneDrive download');
-  // Real implementation would go here
   throw new Error('Real OneDrive download not implemented for testing');
 }
 

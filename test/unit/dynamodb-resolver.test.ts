@@ -109,12 +109,14 @@ describe('DynamoDB Resolver Lambda', () => {
 
     const result = await handler(mockEvent as any);
 
-    expect(result).toEqual([{
-      depotId: 'DEP001',
-      timestamp: expect.any(Number),
-      totalContainers: 2,
-      totalParcels: 80,
-      averageUtilization: 0.4, // 80 / (2 * 100)
-    }]);
+    expect(result).toEqual([
+      {
+        depotId: 'DEP001',
+        timestamp: expect.any(Number),
+        totalContainers: 2,
+        totalParcels: 80,
+        averageUtilization: 0.4, // 80 / (2 * 100)
+      },
+    ]);
   });
 });

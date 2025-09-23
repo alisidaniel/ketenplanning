@@ -22,31 +22,33 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
 
     mockS3.getObject.mockReturnValue({
       promise: jest.fn().mockResolvedValue({
-        Body: mockCsvData
-      })
+        Body: mockCsvData,
+      }),
     } as any);
 
     mockS3.putObject.mockReturnValue({
-      promise: jest.fn().mockResolvedValue({})
+      promise: jest.fn().mockResolvedValue({}),
     } as any);
 
     mockDynamoDB.put.mockReturnValue({
-      promise: jest.fn().mockResolvedValue({})
+      promise: jest.fn().mockResolvedValue({}),
     } as any);
 
     (parse as jest.Mock).mockImplementation((data, options, callback) => {
-      const records = [{
-        depotId: 'DEP001',
-        depotName: 'Amsterdam Central',
-        region: 'North Holland',
-        date: '2024-01-15',
-        capacity: '15000', 
-        utilizationRate: '0.85', 
-        latitude: '52.3676', 
-        longitude: '4.9041', 
-        operatingHours: '07:00-22:00',
-        status: 'OPERATIONAL'
-      }];
+      const records = [
+        {
+          depotId: 'DEP001',
+          depotName: 'Amsterdam Central',
+          region: 'North Holland',
+          date: '2024-01-15',
+          capacity: '15000',
+          utilizationRate: '0.85',
+          latitude: '52.3676',
+          longitude: '4.9041',
+          operatingHours: '07:00-22:00',
+          status: 'OPERATIONAL',
+        },
+      ];
       callback(null, records);
     });
   });
@@ -60,7 +62,7 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
     // Verify S3 getObject was called
     expect(mockS3.getObject).toHaveBeenCalledWith({
       Bucket: 'test-bucket',
-      Key: 'capacity/test-capacity.csv'
+      Key: 'capacity/test-capacity.csv',
     });
 
     // Verify DynamoDB put was called with proper types (numbers, not strings)
@@ -69,17 +71,17 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
       Item: expect.objectContaining({
         depotId: 'DEP001',
         date: '2024-01-15',
-        capacity: 15000, 
+        capacity: 15000,
         utilizationRate: 0.85,
-        latitude: 52.3676, 
-        longitude: 4.9041, 
+        latitude: 52.3676,
+        longitude: 4.9041,
         depotName: 'Amsterdam Central',
         region: 'North Holland',
         operatingHours: '07:00-22:00',
         status: 'OPERATIONAL',
         timestamp: expect.any(Number),
         processedAt: expect.any(String),
-      })
+      }),
     });
 
     // Verify S3 putObject was called to move to processed bucket
@@ -87,14 +89,14 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
       Bucket: 'test-processed-bucket',
       Key: expect.stringContaining('processed/'),
       Body: expect.any(String),
-      ContentType: 'application/json'
+      ContentType: 'application/json',
     });
   });
 
   test('should handle errors gracefully', async () => {
     // Mock S3 to throw an error
     mockS3.getObject.mockReturnValue({
-      promise: jest.fn().mockRejectedValue(new Error('S3 error'))
+      promise: jest.fn().mockRejectedValue(new Error('S3 error')),
     } as any);
 
     // In test environment, errors should be thrown
@@ -106,11 +108,13 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
   test('should skip invalid records', async () => {
     // Mock csv-parse to return invalid record
     (parse as jest.Mock).mockImplementation((data, options, callback) => {
-      const records = [{
-        // Missing required fields
-        depotName: 'Amsterdam Central',
-        region: 'North Holland'
-      }];
+      const records = [
+        {
+          // Missing required fields
+          depotName: 'Amsterdam Central',
+          region: 'North Holland',
+        },
+      ];
       callback(null, records);
     });
 
@@ -124,8 +128,8 @@ DEP001,Amsterdam Central,North Holland,2024-01-15,15000,0.85,52.3676,4.9041,07:0
     // Mock empty CSV
     mockS3.getObject.mockReturnValue({
       promise: jest.fn().mockResolvedValue({
-        Body: 'depotId,depotName,region,date,capacity\n' // Only headers
-      })
+        Body: 'depotId,depotName,region,date,capacity\n', // Only headers
+      }),
     } as any);
 
     (parse as jest.Mock).mockImplementation((data, options, callback) => {

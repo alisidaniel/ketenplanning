@@ -15,7 +15,7 @@ describe('Integration Test Execution Order', () => {
       capacity: 15000,
       utilizationRate: 0.85,
     };
-    
+
     // This would test the entire pipeline in integration
     expect(mockData).toBeDefined();
     expect(mockData.depotId).toBe('DEP001');
@@ -26,14 +26,14 @@ describe('Integration Test Execution Order', () => {
     const mockCapacityRecord = {
       depotId: 'DEP001',
       depotName: 'Amsterdam Central',
-      region: 'North Holland', 
+      region: 'North Holland',
       date: '2024-01-15',
       capacity: 15000,
       utilizationRate: 0.85,
       latitude: 52.3676,
       longitude: 4.9041,
       operatingHours: '07:00-22:00',
-      status: 'OPERATIONAL'
+      status: 'OPERATIONAL',
     };
 
     expect(mockCapacityRecord).toHaveProperty('depotId');

@@ -19,14 +19,14 @@ describe('Event Processor Lambda', () => {
       Item: expect.objectContaining({
         containerId: 'CONT001',
         eventType: 'LOCATION_UPDATE',
-        status: 'MOVING'
-      })
+        status: 'MOVING',
+      }),
     });
 
     expect(mockKinesis.putRecord).toHaveBeenCalledWith({
       StreamName: 'test-enriched-stream',
       Data: expect.any(String),
-      PartitionKey: 'CONT001'
+      PartitionKey: 'CONT001',
     });
   });
 

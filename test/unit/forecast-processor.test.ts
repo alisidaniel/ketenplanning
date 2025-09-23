@@ -5,14 +5,14 @@ import { APIGatewayProxyEvent } from 'aws-lambda';
 jest.mock('aws-sdk', () => {
   const mockS3 = {
     putObject: jest.fn().mockReturnThis(),
-    promise: jest.fn().mockResolvedValue({})
+    promise: jest.fn().mockResolvedValue({}),
   };
-  
+
   return {
     S3: jest.fn(() => mockS3),
     config: {
-      update: jest.fn()
-    }
+      update: jest.fn(),
+    },
   };
 });
 
@@ -42,23 +42,23 @@ describe('Forecast Processor Lambda', () => {
             confidence: 0.92,
             trend: 'INCREASING',
             generatedAt: '2024-01-15T14:00:00Z',
-            modelVersion: 'v2.1.0'
+            modelVersion: 'v2.1.0',
           },
           {
             // Valid forecast - has all required fields
             depotId: 'DEP002',
             depotName: 'Rotterdam South',
-            region: 'South Holland',  
+            region: 'South Holland',
             week: '2024-W03',
             expectedVolume: 13500,
             confidence: 0.88,
             trend: 'STABLE',
             generatedAt: '2024-01-15T14:00:00Z',
-            modelVersion: 'v2.1.0'
-          }
+            modelVersion: 'v2.1.0',
+          },
         ],
         generatedAt: '2024-01-15T14:00:00Z',
-        modelVersion: 'v2.1.0'
+        modelVersion: 'v2.1.0',
       }),
       headers: {},
       multiValueHeaders: {},
@@ -70,18 +70,18 @@ describe('Forecast Processor Lambda', () => {
       multiValueQueryStringParameters: null,
       stageVariables: null,
       requestContext: {} as any,
-      resource: ''
+      resource: '',
     };
 
     const response = await handler(event);
 
     expect(response.statusCode).toBe(200);
     const body = JSON.parse(response.body);
-    
+
     // Should have 1 successful and 1 failed
     expect(body.summary.successful).toBe(1);
     expect(body.summary.failed).toBe(1);
-    
+
     // Should only store the valid forecast
     expect(mockS3.putObject).toHaveBeenCalledTimes(1);
   });
@@ -99,11 +99,11 @@ describe('Forecast Processor Lambda', () => {
             confidence: 0.92,
             trend: 'INVALID_TREND', // Invalid trend value
             generatedAt: '2024-01-15T14:00:00Z',
-            modelVersion: 'v2.1.0'
-          }
+            modelVersion: 'v2.1.0',
+          },
         ],
         generatedAt: '2024-01-15T14:00:00Z',
-        modelVersion: 'v2.1.0'
+        modelVersion: 'v2.1.0',
       }),
       headers: {},
       multiValueHeaders: {},
@@ -115,7 +115,7 @@ describe('Forecast Processor Lambda', () => {
       multiValueQueryStringParameters: null,
       stageVariables: null,
       requestContext: {} as any,
-      resource: ''
+      resource: '',
     };
 
     const response = await handler(event);
@@ -139,11 +139,11 @@ describe('Forecast Processor Lambda', () => {
             confidence: 0.92,
             trend: 'INCREASING',
             generatedAt: '2024-01-15T14:00:00Z',
-            modelVersion: 'v2.1.0'
-          }
+            modelVersion: 'v2.1.0',
+          },
         ],
         generatedAt: '2024-01-15T14:00:00Z',
-        modelVersion: 'v2.1.0'
+        modelVersion: 'v2.1.0',
       }),
       headers: {},
       multiValueHeaders: {},
@@ -155,7 +155,7 @@ describe('Forecast Processor Lambda', () => {
       multiValueQueryStringParameters: null,
       stageVariables: null,
       requestContext: {} as any,
-      resource: ''
+      resource: '',
     };
 
     const response = await handler(event);
