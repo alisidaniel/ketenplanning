@@ -1,6 +1,6 @@
 # PostNL Ketenplanning Platform
 
-A serverless architecture for PostNL's logistics planning platform built on AWS.
+A serverless architecture for PostNL's logistics planning platform built on AWS CDK.
 
 ---
 
@@ -35,6 +35,7 @@ The following diagram illustrates the high-level system design:
 - Node.js 18.x or later  
 - AWS CLI configured with appropriate permissions  
 - AWS CDK installed (`npm install -g aws-cdk`)  
+- Docker (for LocalStack development)
 
 ### Deployment
 
@@ -45,8 +46,17 @@ npm install
 # Run tests
 npm test
 
-# Deploy to AWS
-npm run deploy
+# Synthesize CloudFormation template
+npm run cdk:synth
 
-# Test locally
-./scripts/test-local.sh
+# Deploy to AWS
+npm run cdk:deploy
+
+# Deploy to LocalStack for development
+npm run local:deploy
+
+# Health check
+http://localhost:4566/_localstack/health
+
+# Localhost port
+http://localhost:4566/
