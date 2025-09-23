@@ -172,10 +172,10 @@ jobs:
     #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     #     aws-region: ${{ env.AWS_REGION }}
 
-    - name: Deploy to Development
-      run: npx cdk deploy --require-approval never
-      env:
-        NODE_ENV: development
+    # - name: Deploy to Development
+    #   run: npx cdk deploy --require-approval never
+    #   env:
+    #     NODE_ENV: development
 
     - name: Run smoke tests against deployed environment
       run: |
