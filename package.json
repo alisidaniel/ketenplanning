@@ -81,7 +81,7 @@
         "@aws-sdk/util-dynamodb": "^3.350.0",
         "aws-cdk-lib": "^2.216.0",
         "aws-sdk": "^2.1503.0",
-        "axios": "^1.12.2",
+        "axios": "^1.13.5",
         "constructs": "^10.0.0",
         "csv-parse": "^5.4.0",
         "graphql": "^16.6.0"
